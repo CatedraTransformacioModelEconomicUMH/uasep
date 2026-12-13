@@ -85,6 +85,27 @@ def read_table(data: bytes, name: str) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(text), sep=None, engine="python")
 
 
+@st.cache_resource(show_spinner=False)
+def _forecast_store() -> dict:
+    """Previsiones ya calculadas, compartidas entre sesiones (misma serie, periodicidad y horizonte)."""
+    return {}
+
+
+def cached_forecast(values: np.ndarray, period: str, h: int, progress=None):
+    """uasep.forecast con caché: una serie ya calculada (p. ej. los datos de ejemplo) no se recalcula."""
+    import hashlib
+    key = hashlib.sha256(np.ascontiguousarray(values, dtype=float).tobytes()
+                         + f"|{period}|{h}".encode()).hexdigest()
+    store = _forecast_store()
+    if key in store:
+        return store[key]
+    out = uasep.forecast(values, period, h, seed=1, progress=progress)
+    if len(store) >= 50:                       # límite de memoria: se descarta la más antigua
+        store.pop(next(iter(store)))
+    store[key] = out
+    return out
+
+
 def detect_period(dates: pd.Series) -> str:
     d = dates.sort_values().diff().dt.days.dropna()
     med = d.median() if len(d) else 30
@@ -301,7 +322,7 @@ if go_btn:
                      text=f"Probando modelo {min(k + 1, tot)} de {tot}: {name}" if name else "Combinando modelos…")
 
     try:
-        out = uasep.forecast(serie.valor.to_numpy(float), period, h, seed=1, progress=prog)
+        out = cached_forecast(serie.valor.to_numpy(float), period, h, prog)
         st.session_state["result"] = {"key": key, "out": out}
     except Exception as e:  # noqa: BLE001
         bar.empty()
