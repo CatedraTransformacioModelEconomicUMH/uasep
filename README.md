@@ -4,7 +4,12 @@ Aplicación para obtener previsiones de series temporales (ventas, pedidos, cons
 **UASEP** (*Unsupervised Automated Selection and Ensemble Prediction*), **sin elegir ningún modelo**:
 se prueban unas 40 configuraciones de 11 métodos y se combinan automáticamente.
 
-**Demo en línea:** https://uasep.streamlit.app *(datos de ejemplo o no confidenciales)*
+**Demo en línea:** https://uasep-demo.streamlit.app *(datos de ejemplo o no confidenciales)*
+
+> **Si la demo tarda en abrirse.** Está alojada en un servicio gratuito que la pone en reposo cuando nadie
+> la usa durante unas horas. Si al entrar ves una pantalla en inglés que dice *«This app has gone to sleep
+> due to inactivity»*, pulsa el botón **«Yes, get this app back up!»** y espera uno o dos minutos: la
+> aplicación arrancará sola.
 
 Desarrollado en el i-MInD, Universidad Miguel Hernández de Elche, con el apoyo de la Cátedra de
 Transformación del Modelo Económico (UMH – Conselleria de Hacienda, Generalitat Valenciana).
