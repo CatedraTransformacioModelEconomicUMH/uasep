@@ -6,7 +6,6 @@ showErrorDetails = false
 gatherUsageStats = false
 
 [server]
-headless = false
 maxUploadSize = 10
 
 [theme]

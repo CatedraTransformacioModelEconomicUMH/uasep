@@ -13,5 +13,11 @@ echo Abriendo UASEP en tu navegador...
 echo La primera vez se descargan los componentes necesarios (unos minutos).
 echo Para cerrar la aplicacion, cierra esta ventana.
 echo.
+rem Evita la pregunta de Streamlit por un correo electronico en el primer arranque
+if not exist "%USERPROFILE%\.streamlit" mkdir "%USERPROFILE%\.streamlit"
+if not exist "%USERPROFILE%\.streamlit\credentials.toml" (
+  echo [general]> "%USERPROFILE%\.streamlit\credentials.toml"
+  echo email = "">> "%USERPROFILE%\.streamlit\credentials.toml"
+)
 uv run streamlit run app.py
 pause

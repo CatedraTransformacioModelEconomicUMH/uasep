@@ -12,4 +12,7 @@ echo "Abriendo UASEP en tu navegador..."
 echo "La primera vez se descargan los componentes necesarios (unos minutos)."
 echo "Para cerrar la aplicación, cierra esta ventana."
 echo ""
+# Evita la pregunta de Streamlit por un correo electrónico en el primer arranque
+mkdir -p "$HOME/.streamlit"
+[ -f "$HOME/.streamlit/credentials.toml" ] || printf '[general]\nemail = ""\n' > "$HOME/.streamlit/credentials.toml"
 uv run streamlit run app.py
